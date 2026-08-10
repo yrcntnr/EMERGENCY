@@ -1,0 +1,189 @@
+{
+  "app_name": "Yharcan Keyboard",
+  "personality": "2 Material You / Expressive (Utilitarian variant with Botanical theme)",
+  "personality_one_liner": "A premium, native-feeling Android utility that balances operational clarity with tactile, sophisticated surface layering.",
+  "color": {
+    "surface": "#FAFBF9",
+    "onSurface": "#1C1F1C",
+    "surfaceSecondary": "#F1F3EE",
+    "onSurfaceSecondary": "#2A2E2B",
+    "surfaceTertiary": "#E3E8DF",
+    "onSurfaceTertiary": "#373D39",
+    "surfaceInverse": "#1C1F1C",
+    "onSurfaceInverse": "#FAFBF9",
+    "brand": "#415C49",
+    "brandPrimary": "#415C49",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#EAF0EB",
+    "onBrandSecondary": "#273A2D",
+    "brandTertiary": "#D2E0D6",
+    "onBrandTertiary": "#1A261D",
+    "success": "#2E6E45",
+    "onSuccess": "#FFFFFF",
+    "warning": "#E5AD00",
+    "onWarning": "#332700",
+    "error": "#BA1A1A",
+    "onError": "#FFFFFF",
+    "info": "#4A607A",
+    "onInfo": "#FFFFFF",
+    "border": "#E3E8DF",
+    "borderStrong": "#BFC9C2",
+    "divider": "#E3E8DF",
+    "dark": {
+      "surface": "#111412",
+      "onSurface": "#E1E4DF",
+      "surfaceSecondary": "#1A1F1C",
+      "onSurfaceSecondary": "#C7CAC5",
+      "surfaceTertiary": "#252C28",
+      "onSurfaceTertiary": "#A0A49E",
+      "surfaceInverse": "#E1E4DF",
+      "onSurfaceInverse": "#111412",
+      "brand": "#8DB298",
+      "brandPrimary": "#8DB298",
+      "onBrandPrimary": "#0F1D15",
+      "brandSecondary": "#1D2D23",
+      "onBrandSecondary": "#B6DDC3",
+      "brandTertiary": "#283E31",
+      "onBrandTertiary": "#D2EBDC",
+      "success": "#449E64",
+      "onSuccess": "#002B11",
+      "warning": "#FFC933",
+      "onWarning": "#403100",
+      "error": "#FFB4AB",
+      "onError": "#690005",
+      "border": "#2D3430",
+      "borderStrong": "#444C47",
+      "divider": "#252C28"
+    }
+  },
+  "typography": {
+    "displayFontFamily": "Plus Jakarta Sans",
+    "textFontFamily": "Manrope",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous touch targets. Margin-bottom for sections. Internal padding is slightly tighter than outer margins.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "0",
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": "false",
+    "do's": [
+      "Use solid surfaceSecondary and surfaceTertiary for elevation instead of glass, to keep the Android utility feel performant and sharp."
+    ],
+    "dont's": [
+      "Do not use blur headers or heavy glass effects. Settings and keyboards require high contrast and zero lag."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "solid surfaceSecondary",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Onboarding",
+      "purpose": "A guided flow introducing the keyboard, requesting activation permissions, and offering initial setup.",
+      "states": {
+        "loading": "Centered brand spinner.",
+        "empty": "N/A",
+        "error": "Failed to enable permission message with a Retry button."
+      },
+      "layout": "Full-bleed illustration at the top with a vertical gradient scrim fading into `surface`. Large display typography below, followed by setup steps or value props. Primary CTA is sticky at the bottom inside a safe-area container."
+    },
+    {
+      "name": "Settings Home",
+      "purpose": "The main command center for the keyboard companion app.",
+      "states": {
+        "loading": "List skeleton.",
+        "empty": "N/A",
+        "error": "Error loading preferences with a Retry button."
+      },
+      "layout": "Scrollable list grouped into logical sections (General, Input, Premium, etc.). Each item features a `brandTertiary` tinted rounded-square icon container, a title (`base` weight 500), optional subtitle (`sm`), and a chevron or switch. Use `lg` spacing between groups."
+    },
+    {
+      "name": "Theme Store",
+      "purpose": "Marketplace for browsing, previewing, and applying keyboard themes.",
+      "states": {
+        "loading": "2-column grid skeleton cards.",
+        "empty": "Illustration of a blank keyboard + 'No themes found'.",
+        "error": "Error message with a prominent Retry button."
+      },
+      "layout": "Horizontal scrollable filter chips (Featured, Premium, Dark) at the top. 2-column wrapping grid for themes. Each card (`surfaceSecondary`, `md` radius) has a large `expo-image` preview, title, and an Apply/Download pill button."
+    },
+    {
+      "name": "Keyboard Testbed",
+      "purpose": "A live interface to test the currently applied keyboard settings, prediction accuracy, and layout.",
+      "states": {
+        "loading": "Spinner in the input field.",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Top half: A large `surfaceSecondary` text area for typing. Bottom half: The simulated Keyboard UI. The Keyboard UI includes a horizontal suggestion bar at the top, a toolbar row (icons for settings, emoji), and the key grid. Keys are `surfaceTertiary` with `md` radius on a `surfaceSecondary` background."
+    },
+    {
+      "name": "Premium Sales",
+      "purpose": "To convert users to the paid tier with clear benefits and tiered pricing.",
+      "states": {
+        "loading": "Fetching plans spinner.",
+        "empty": "N/A",
+        "error": "Failed to load pricing plans with a Retry button."
+      },
+      "layout": "Large hero header with a premium geometric texture. Bulleted list of benefits with Phosphor check-circle icons. Large tiered pricing cards (selectable, active state uses `borderStrong`). Sticky 'Subscribe' CTA anchored at the bottom."
+    }
+  ],
+  "images": {
+    "onboarding_hero": {
+      "url": "https://images.unsplash.com/photo-1603735468910-51890e88eae4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAxODF8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwc21hcnRwaG9uZSUyMGtleWJvYXJkJTIwdWklMjBvbiUyMHNjcmVlbnxlbnwwfHx8fDE3ODYzOTEzODV8MA&ixlib=rb-4.1.0&q=85",
+      "dark": "https://images.unsplash.com/photo-1689348909596-8b747b9ff30f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwxfHxkYXJrJTIwc21hcnRwaG9uZSUyMGZsb2F0aW5nJTIwa2V5Ym9hcmQlMjBpbnRlcmZhY2V8ZW58MHx8fHwxNzg2MzkxMzg1fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Minimalist smartphone keyboard interface"
+    },
+    "premium_hero_texture": {
+      "url": "https://images.unsplash.com/photo-1689443111287-5c2e129ec756?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMHByZW1pdW0lMjBncmVlbiUyMGFuZCUyMGdyZXklMjBnZW9tZXRyaWMlMjB0ZXh0dXJlfGVufDB8fHx8MTc4NjM5MTM4NXww&ixlib=rb-4.1.0&q=85",
+      "dark": "https://images.unsplash.com/photo-1687639166604-b91cf403fe61?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMHByZW1pdW0lMjBncmVlbiUyMGFuZCUyMGdyZXklMjBnZW9tZXRyaWMlMjB0ZXh0dXJlfGVufDB8fHx8MTc4NjM5MTM4NXww&ixlib=rb-4.1.0&q=85",
+      "alt": "Abstract premium geometric texture"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the color palette provided; avoid using default Material indigo or blue tones. The botanical moss green is the brand identity.",
+    "Implement the settings lists using `surfaceSecondary` cards with grouped items. Every setting row must feature an icon inside a `brandTertiary` rounded square container (40x40).",
+    "For the Keyboard Testbed screen, meticulously design the simulated keyboard UI to look native: use `surfaceSecondary` for the keyboard background, `surfaceTertiary` for normal keys with an `md` (12px) border radius. Use `surfaceInverse` or `brandSecondary` for action keys like Enter/Backspace.",
+    "The Theme Store must use a 2-column grid (wrap with space-between). Ensure images have a gradient-to-dark scrim (top-to-bottom transparent to surfaceInverse) to guarantee text contrast if labels overlay the image.",
+    "Never use emojis in the app's UI elements (like setting titles or premium benefits). Use Phosphor icons exclusively.",
+    "Implement a sticky primary CTA at the bottom of the Onboarding and Premium Sales screens. Ensure safe-area is respected."
+  ],
+  "haptics": {
+    "button_press": "selection",
+    "toggle_switch": "impactLight",
+    "theme_apply": "notificationSuccess",
+    "keyboard_key_press": "impactLight",
+    "keyboard_action_key": "impactMedium"
+  }
+}

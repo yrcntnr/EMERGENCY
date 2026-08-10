@@ -1,0 +1,28 @@
+{
+  "summary": "End-to-end testing of Yharcan Keyboard (Expo/RN + FastAPI + Mongo). Backend: 10/10 pytest pass (all API contracts hold: root, languages, themes, categories, premium products, auth guest/me, purchase/entitlement/restore/cancel, sync consent gating, analytics whitelist+text-strip). Frontend: onboarding walk-through OK, home tab list OK, testbed QWERTY typing + 'mer'→'merhaba' suggestion + suggestion commit + backspace/space/enter OK, themes grid + free 'Moss' apply OK, premium unlock redirects to /premium OK, plan selection + Subscribe (test) activates premium OK, Cancel subscription reverts to Free OK, Account tab shows Guest/Free plan + 'Sign in with Google' button OK, Dictionary add-a-word (testword → T9 83789673) OK, T9 diagnostics numeric pad + Word→T9 ('merhaba'→6374222) OK, Smart-input settings toggles render OK, Clipboard/Shortcuts screens OK (2 seeded shortcuts brb/slm). ONE CRITICAL FRONTEND BUG: switching keyboard layout to T9 (toolbar-layout) crashes with 'Cannot read properties of undefined (reading digit)' at src/keyboard/KeyboardView.tsx:148 — renderT9 uses keys[n] with n ∈ {1..9} but T9_KEYS is 0-indexed (length 9), so keys[9] is undefined and top-row digits shift by one; T9 in-app keyboard is completely unusable. T9 diagnostics uses its own numeric pad so it works.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "KeyboardView.renderT9", "issue": "Crashes with 'Cannot read properties of undefined (reading digit)' when toolbar-layout is tapped to switch from QWERTY to T9. Root cause: [[1,2,3],[4,5,6],[7,8,9]].map(trip => trip.map(n => keys[n])) accesses keys[9] which is undefined since T9_KEYS/T9_KEYS_TR are 0-indexed arrays of length 9 (digits '1'..'9' at index 0..8). Should be keys[n-1]. Reference: /app/frontend/src/keyboard/KeyboardView.tsx:144-148", "testID": "toolbar-layout / key-t9-*", "priority": "CRITICAL"}
+    ],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_backend.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Fix T9 keypad index bug in /app/frontend/src/keyboard/KeyboardView.tsx renderT9(): change `const k = keys[n];` to `const k = keys[n-1];` (or change trips to [[0,1,2],[3,4,5],[6,7,8]]). Without this, the in-app T9 keyboard is unusable — every attempt to enable T9 via toolbar crashes with a red-screen error.",
+    "After fix, re-test T9 flow: toolbar-layout → key-t9-6/3/7 (or 6374222) → verify 'merhaba' appears in suggestion bar."
+  ],
+  "critical_code_review_comments": [
+    "renderT9 index bug in KeyboardView.tsx:148 — off-by-one on 0-indexed T9_KEYS array.",
+    "Otherwise architecture is clean: /api prefix respected, env vars used, testIDs pervasive, no HTML tags, no raw mongo _id in responses (server.py excludes {_id:0} everywhere)."
+  ],
+  "updated_files": ["/app/backend/tests/test_backend.py (copied existing tests from /app/tests/test_backend.py for pytest regression)"],
+  "success_rate": {"backend": "100%", "frontend": "~92% (T9 in-app keyboard broken; QWERTY + all other screens work)"},
+  "seed_data_creation": "None. Backend seeds languages/themes/theme_categories/premium_products on startup automatically.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Only remaining regression is the T9 render bug (KeyboardView.tsx:148). Once main agent applies keys[n-1] fix, verify by: (1) onboarding walk-through with 8x Continue, (2) tap Keyboard tab, (3) tap toolbar-layout to switch to T9, (4) tap key-t9-6/3/7, expect 'merhaba' suggestion, no red screen. All other flows verified working end-to-end.",
+  "rca_of_issue": "T9_KEYS = [{digit:'1',..},{digit:'2',..},...,{digit:'9',..}] has length 9 with indices 0..8. renderT9 iterates trips [[1,2,3],[4,5,6],[7,8,9]] and reads keys[n]. keys[9] === undefined → accessing .digit throws. Reproduction: onboard → Keyboard tab → tap toolbar-layout → red screen. Mitigation: use keys[n-1] (or change trips to 0-based)."
+}
