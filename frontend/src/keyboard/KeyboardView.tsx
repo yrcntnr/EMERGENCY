@@ -57,8 +57,10 @@ export function KeyboardView({ engine, palette, settings, onAction, heightScale 
   // ---- Suggestion bar --------------------------------------------------
   const SuggestionBar = () => (
     <View style={[styles.sugg, { backgroundColor: pal.suggestionBar }]}>
-      {engine.composing && engine.suggestions.length === 0 && engine.mode === "t9" ? (
-        <Text style={{ color: pal.secondaryText, fontSize: 13, paddingHorizontal: 12 }}>{engine.t9buf}</Text>
+      {engine.mode === "t9" && engine.t9buf ? (
+        <View testID="t9-sequence" style={[styles.seqPill, { backgroundColor: pal.actionKey }]}>
+          <Text style={{ color: pal.actionText, fontSize: 12, fontWeight: "800", letterSpacing: 1 }}>⌗ {engine.t9buf}</Text>
+        </View>
       ) : null}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ alignItems: "center", paddingHorizontal: 4 }}>
         {engine.suggestions.map((c, i) => (
@@ -72,6 +74,9 @@ export function KeyboardView({ engine, palette, settings, onAction, heightScale 
             <Text style={{ fontSize: 18 }}>{e}</Text>
           </Pressable>
         ))}
+        {engine.mode === "t9" && engine.t9buf && engine.suggestions.length === 0 ? (
+          <Text style={{ color: pal.secondaryText, fontSize: 13, paddingHorizontal: 12 }}>No match — keep typing</Text>
+        ) : null}
         {!engine.composing && engine.suggestions.length === 0 ? (
           <Text style={{ color: pal.secondaryText, fontSize: 13, paddingHorizontal: 12 }}>Yharcan</Text>
         ) : null}
@@ -237,6 +242,7 @@ export function KeyboardView({ engine, palette, settings, onAction, heightScale 
 const styles = StyleSheet.create({
   kb: { paddingTop: 4 },
   sugg: { height: 44, flexDirection: "row", alignItems: "center" },
+  seqPill: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, marginLeft: 8 },
   suggItem: { paddingHorizontal: 14, paddingVertical: 6, maxWidth: 160 },
   toolbar: { height: 40, justifyContent: "center", borderBottomWidth: StyleSheet.hairlineWidth, marginBottom: 4 },
   toolBtn: { width: 38, height: 32, alignItems: "center", justifyContent: "center" },

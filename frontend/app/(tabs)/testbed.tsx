@@ -69,10 +69,9 @@ export default function Testbed() {
           <ScrollView>
             <Text testID="tb-text" style={{ color: c.onSurface, fontSize: 17, lineHeight: 24 }}>
               {engine.text}
-              {engine.mode === "t9" && engine.t9buf ? <Text style={{ color: c.brand }}>{`[${engine.t9buf}]`}</Text> : null}
               <Text style={{ color: c.brand }}>|</Text>
             </Text>
-            {!engine.text && !engine.t9buf ? <Text style={{ color: c.onSurfaceTertiary, fontSize: 15 }}>Tap keys below to test typing…</Text> : null}
+            {!engine.text ? <Text style={{ color: c.onSurfaceTertiary, fontSize: 15 }}>Tap keys below to test typing…</Text> : null}
           </ScrollView>
         </View>
 
