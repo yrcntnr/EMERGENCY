@@ -110,7 +110,7 @@ export const DEFAULT_SETTINGS: Settings = {
   analytics: true,
   crashReporting: true,
   toolbar: ["language", "emoji", "clipboard", "voice", "resize", "layout",
-    "keysound", "prediction", "gif", "sticker", "theme", "settings"],
+    "keysound", "prediction", "theme", "settings"],
   activeThemeId: "theme_moss",
 };
 

@@ -2,7 +2,6 @@
 <!-- Input method metadata for Yharcan Keyboard.
      Referenced by the <service> android.view.inputmethod meta-data. -->
 <input-method xmlns:android="http://schemas.android.com/apk/res/android"
-    android:settingsActivity="com.emergent.yharcankeyboard.MainActivity"
     android:supportsSwitchingToNextInputMethod="true">
     <subtype
         android:label="Türkçe"
